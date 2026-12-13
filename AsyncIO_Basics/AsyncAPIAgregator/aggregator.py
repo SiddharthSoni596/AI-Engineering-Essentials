@@ -1,4 +1,5 @@
 import asyncio
+from asyncio import Semaphore
 
 from apis import *
 
@@ -58,3 +59,16 @@ async def aggregate_async_taskGroup():
         except ConnectionError as e:
             print(e)
     return ans
+async def aggregate_with_sem(sem : Semaphore):
+    async with sem:
+        results = await asyncio.gather(fetch_user_profile(userName="Unknown"),
+                                       fetch_transactions(),
+                                       fetch_rewards(),
+                                       fetch_credit_score(),
+                                       fetch_account_details(),
+                                       return_exceptions=True)
+        ans = []
+        for result in results:
+            ans.append(result)
+        return ans
+

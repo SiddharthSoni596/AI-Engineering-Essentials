@@ -1,0 +1,57 @@
+{
+  "id": "gen-1797015609-qhIh7wL8Jc33iF05gInC",
+  "object": "chat.completion",
+  "created": 1797015609,
+  "model": "openai/gpt-5.4-mini",
+  "provider": "OpenAI",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "role": "assistant",
+        "content": "TCP and UDP are both transport-layer protocols used to send data over networks, but they differ in reliability and speed trade-offs. TCP is connection-oriented, meaning it establishes a connection before sending data and ensures packets arrive in order, without loss, by using acknowledgments, retransmissions, and flow control; this makes it reliable but generally slower. UDP is connectionless, sending packets without first setting up a connection or confirming delivery, so it has much lower overhead and latency but no guarantee that packets will arrive, arrive in order, or arrive only once. Because of this, TCP is commonly used for things like web browsing, email, and file transfers, while UDP is often used for real-time applications like video streaming, online gaming, and voice calls where speed matters more than perfect reliability.",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null,
+        "reasoning": null
+      },
+      "native_finish_reason": "completed"
+    }
+  ],
+  "usage": {
+    "completion_tokens": 161,
+    "prompt_tokens": 14,
+    "total_tokens": 175,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null,
+      "image_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null,
+      "video_tokens": 0
+    },
+    "cost": 0.000735,
+    "is_byok": false,
+    "cost_details": {
+      "upstream_inference_cost": 0.000735,
+      "upstream_inference_prompt_cost": 0.0000105,
+      "upstream_inference_completions_cost": 0.0007245
+    }
+  },
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null
+}
