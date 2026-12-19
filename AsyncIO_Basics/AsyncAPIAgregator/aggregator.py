@@ -13,19 +13,19 @@ async def aggregate_sequential():
     return {**uspr, **acctDet, **trans, **creditScore, **rewardScore}
 
 async def aggregate_async():
-    results = await asyncio.gather(fetch_user_profile(userName="Unknown"),
+    results = await asyncio.gather(fetch_user_profile(userName="unknown"),
                                     fetch_transactions(),
                                     fetch_rewards(),
                                     fetch_credit_score(),
                                     fetch_account_details(),
                                    return_exceptions=True)
+    # return_exceptions=True
     ans = []
     for result in results:
         ans.append(result)
     return ans
-
 async def aggregate_async_as_complete():
-    tasks = [fetch_user_profile(userName="Unknown"),
+    tasks = [fetch_user_profile(userName=""),
                 fetch_transactions(),
                 fetch_rewards(),
                 fetch_credit_score(),
@@ -39,8 +39,6 @@ async def aggregate_async_as_complete():
         except ConnectionError as conErr:
             print(f"API FAILED: {awaitable}")
     return ans
-
-
 async def aggregate_async_taskGroup():
     async with asyncio.TaskGroup() as tg:
         tasks = [

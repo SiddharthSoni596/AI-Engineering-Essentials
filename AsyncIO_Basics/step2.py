@@ -22,6 +22,6 @@ async def inspect_loop():
     print(f"Running: {loop.is_running()}")
     print(f"Closed: {loop.is_closed()}")
 
-asyncio.run(inspect_loop())
+asyncio.run(main())
 
 

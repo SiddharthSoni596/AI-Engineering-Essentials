@@ -31,30 +31,31 @@ async def concurrent():
     task2 = asyncio.create_task(
         say_after(3, "Three Second")
     )
-
     logger.info("[concurrent] Both tasks scheduled")
 
-    # res1 = await task1
-    # logger.info(f"[concurrent] Result 1: {res1}")
-    #
-    # res2 = await task2
-    # logger.info(f"[concurrent] Result 2: {res2}")
+    res1 = await task1
+    logger.info(f"[concurrent] Result 1: {res1}")
+
+    res2 = await task2
+    logger.info(f"[concurrent] Result 2: {res2}")
 
     elapsed = time.perf_counter() - start
     logger.info(f"[concurrent] Total execution: {elapsed:.2f}s")
-    await asyncio.sleep(0)
+    await asyncio.sleep(3)
 
 
-asyncio.run(concurrent())
 
-
+#
 # async def sequential():
 #     start = time.perf_counter()
-#
 #     res1 = await say_after(2, "Two Second, Sequential")
 #     print("Res1 : ",res1)
 #     res2 = await say_after(3, "Three Second, Sequential")
 #     print("Res2 : ", res2)
 #     elapsed = time.perf_counter() - start
 #     print(f"Sequential: {elapsed:.2f}s")
+
+if __name__ == '__main__':
+    # asyncio.run(sequential())
+    asyncio.run(concurrent())
 

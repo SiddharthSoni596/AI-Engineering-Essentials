@@ -3,7 +3,7 @@ import time
 from asyncio import Semaphore
 from pprint import pprint
 
-from aggregator import aggregate_async_as_complete,aggregate_async_taskGroup,aggregate_with_sem
+from aggregator import aggregate_async_taskGroup, aggregate_with_sem
 
 
 async def main():
